@@ -2,112 +2,175 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Grade 5A Vocabulary Revision</title>
+<title>Grade 5A Vocabulary Quest</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
+*{
+  box-sizing:border-box;
+}
+
 body{
   margin:0;
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#fff1f7,#e8f4ff,#f4ffe8);
-  text-align:center;
+  min-height:100vh;
+  background:linear-gradient(135deg,#7c3aed,#ec4899,#38bdf8);
+  display:flex;
+  justify-content:center;
+  align-items:center;
   color:#222;
+  overflow-x:hidden;
 }
 
-.container{
-  max-width:850px;
-  margin:30px auto;
-  padding:25px;
-}
-
-.card{
+.game-box{
+  width:92%;
+  max-width:900px;
   background:white;
-  border-radius:25px;
+  border-radius:30px;
   padding:30px;
-  box-shadow:0 8px 25px rgba(0,0,0,0.18);
-  border:4px solid #7c3aed;
+  box-shadow:0 20px 50px rgba(0,0,0,0.3);
+  text-align:center;
+  position:relative;
 }
 
 h1{
   color:#7c3aed;
-  font-size:36px;
+  font-size:38px;
+  margin-bottom:10px;
 }
 
 h2{
-  color:#0f62fe;
+  color:#0f172a;
+  font-size:26px;
+}
+
+p{
+  font-size:18px;
 }
 
 input{
-  padding:14px;
   width:80%;
-  max-width:400px;
+  max-width:420px;
+  padding:15px;
+  border-radius:15px;
+  border:3px solid #7c3aed;
   font-size:18px;
-  border-radius:12px;
-  border:2px solid #7c3aed;
+  text-align:center;
   margin:15px;
 }
 
 button{
   display:block;
   width:90%;
-  max-width:550px;
+  max-width:580px;
   margin:12px auto;
-  padding:15px;
+  padding:16px;
   border:none;
-  border-radius:16px;
+  border-radius:18px;
   font-size:18px;
+  font-weight:bold;
   cursor:pointer;
   background:#f3e8ff;
-  color:#2d1457;
-  font-weight:bold;
+  color:#3b0764;
+  transition:0.2s;
 }
 
 button:hover{
-  background:#ffd84d;
+  transform:scale(1.03);
+  background:#fde047;
 }
 
-.start-btn, .restart-btn{
-  background:#7c3aed;
+.start-btn,.restart-btn{
+  background:linear-gradient(135deg,#7c3aed,#ec4899);
   color:white;
+  font-size:20px;
 }
 
 .correct{
   background:#22c55e !important;
-  color:white;
+  color:white !important;
 }
 
 .wrong{
   background:#ef4444 !important;
-  color:white;
+  color:white !important;
 }
 
 #feedback{
-  font-size:22px;
+  font-size:24px;
   font-weight:bold;
   margin-top:15px;
-  min-height:35px;
+  min-height:40px;
 }
 
-#score{
-  font-size:20px;
-  color:#7c3aed;
+.score-bar{
+  background:#e5e7eb;
+  height:18px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.progress{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#22c55e,#84cc16);
+  transition:0.4s;
+}
+
+.top-info{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
   font-weight:bold;
+  color:#7c3aed;
+  font-size:17px;
+}
+
+.badge{
+  background:#f3e8ff;
+  padding:10px 15px;
+  border-radius:20px;
+}
+
+.emoji{
+  font-size:55px;
+  animation:bounce 1.4s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+.confetti{
+  position:fixed;
+  top:-10px;
+  width:12px;
+  height:12px;
+  background:red;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-  <div class="card" id="game">
-    <h1>Hi Grade 5A! 👋</h1>
-    <h2>Let's revise the Vocabularies 📚✨</h2>
-    <p>Write your name to start the game.</p>
-
-    <input type="text" id="studentName" placeholder="Enter your name">
-
-    <button class="start-btn" onclick="startGame()">Start Game</button>
-  </div>
+<div class="game-box" id="game">
+  <div class="emoji">📚✨</div>
+  <h1>Hi Grade 5A!</h1>
+  <h2>Vocabulary Quest</h2>
+  <p>Let's revise the vocabularies for the quiz!</p>
+  <input type="text" id="studentName" placeholder="Enter your name">
+  <button class="start-btn" onclick="startGame()">Start Game 🚀</button>
 </div>
 
 <script>
@@ -285,11 +348,22 @@ function startGame(){
 function showQuestion(){
   answered = false;
   const item = questions[current];
+  const percent = Math.round((current / questions.length) * 100);
 
   document.getElementById("game").innerHTML = `
-    <h1>Vocabulary Revision 📚</h1>
-    <p id="score">${student} | Question ${current + 1} of ${questions.length} | Score: ${score}</p>
+    <div class="top-info">
+      <div class="badge">👤 ${student}</div>
+      <div class="badge">⭐ Score: ${score}</div>
+      <div class="badge">❓ ${current + 1} / ${questions.length}</div>
+    </div>
+
+    <div class="score-bar">
+      <div class="progress" style="width:${percent}%"></div>
+    </div>
+
+    <h1>Vocabulary Quest 📚</h1>
     <h2>${item.q}</h2>
+
     <div id="answers"></div>
     <div id="feedback"></div>
   `;
@@ -322,7 +396,7 @@ function checkAnswer(button, selected){
   if(selected === correct){
     score++;
     button.classList.add("correct");
-    document.getElementById("feedback").innerHTML = "✅ Correct!";
+    document.getElementById("feedback").innerHTML = "✅ Correct! Great job!";
   }else{
     button.classList.add("wrong");
     document.getElementById("feedback").innerHTML = "❌ Wrong! Correct answer: " + correct;
@@ -343,21 +417,41 @@ function endGame(){
   let message = "";
 
   if(score >= 27){
-    message = "Excellent work! 🌟";
+    message = "Amazing! You are a vocabulary star! 🌟";
   }else if(score >= 22){
-    message = "Great job! 👏";
+    message = "Great job! Keep shining! 👏";
   }else if(score >= 15){
-    message = "Good effort! Keep revising 👍";
+    message = "Good effort! Keep revising! 👍";
   }else{
     message = "Keep practicing. You can do it! 💪";
   }
 
+  launchConfetti();
+
   document.getElementById("game").innerHTML = `
-    <h1>🎉 Well done, ${student}!</h1>
+    <div class="emoji">🏆</div>
+    <h1>Well done, ${student}!</h1>
     <h2>Your Final Score: ${score} / ${questions.length}</h2>
     <p style="font-size:24px; font-weight:bold;">${message}</p>
-    <button class="restart-btn" onclick="location.reload()">Play Again</button>
+    <button class="restart-btn" onclick="location.reload()">Play Again 🔁</button>
   `;
+}
+
+function launchConfetti(){
+  const colors = ["#ef4444","#22c55e","#3b82f6","#facc15","#ec4899","#7c3aed"];
+
+  for(let i = 0; i < 80; i++){
+    const confetti = document.createElement("div");
+    confetti.className = "confetti";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(confetti);
+
+    setTimeout(() => {
+      confetti.remove();
+    }, 4000);
+  }
 }
 </script>
 
