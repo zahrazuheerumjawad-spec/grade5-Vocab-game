@@ -66,7 +66,7 @@ button:hover{
   background:#ffd84d;
 }
 
-.start-btn, .next-btn, .restart-btn{
+.start-btn, .restart-btn{
   background:#7c3aed;
   color:white;
 }
@@ -91,11 +91,6 @@ button:hover{
 #score{
   font-size:20px;
   color:#7c3aed;
-  font-weight:bold;
-}
-
-.word{
-  color:#e11d48;
   font-weight:bold;
 }
 </style>
@@ -124,17 +119,17 @@ const questions = [
   },
   {
     q:"What is a synonym for astonished?",
-    options:["Amazed","Bored","Calm","Quiet"],
+    options:["Bored","Amazed","Calm","Quiet"],
     answer:"Amazed"
   },
   {
     q:"What is an antonym for astonished?",
-    options:["Unimpressed","Surprised","Shocked","Amazed"],
-    answer:"Unimpressed"
+    options:["Surprised","Shocked","Calm","Amazed"],
+    answer:"Calm"
   },
   {
     q:"What does concealed mean?",
-    options:["Hidden","Opened","Shared","Found"],
+    options:["Opened","Shared","Found","Hidden"],
     answer:"Hidden"
   },
   {
@@ -144,17 +139,17 @@ const questions = [
   },
   {
     q:"What is an antonym for concealed?",
-    options:["Visible","Secret","Covered","Hidden"],
+    options:["Secret","Visible","Covered","Hidden"],
     answer:"Visible"
   },
   {
     q:"What does inquisitive mean?",
-    options:["Curious","Lazy","Angry","Tired"],
+    options:["Lazy","Angry","Curious","Tired"],
     answer:"Curious"
   },
   {
     q:"What is a synonym for inquisitive?",
-    options:["Curious","Silent","Uninterested","Careless"],
+    options:["Silent","Uninterested","Careless","Curious"],
     answer:"Curious"
   },
   {
@@ -164,18 +159,18 @@ const questions = [
   },
   {
     q:"What does interpret mean?",
-    options:["To explain the meaning","To hide","To forget","To break"],
+    options:["To hide","To explain the meaning","To forget","To break"],
     answer:"To explain the meaning"
   },
   {
     q:"What is a synonym for interpret?",
-    options:["Explain","Confuse","Hide","Ignore"],
+    options:["Confuse","Hide","Explain","Ignore"],
     answer:"Explain"
   },
   {
     q:"What is an antonym for interpret?",
-    options:["Confuse","Explain","Clarify","Understand"],
-    answer:"Confuse"
+    options:["Explain","Clarify","Understand","Misunderstand"],
+    answer:"Misunderstand"
   },
   {
     q:"What does perplexed mean?",
@@ -184,17 +179,17 @@ const questions = [
   },
   {
     q:"What is a synonym for perplexed?",
-    options:["Confused","Sure","Clear","Certain"],
+    options:["Sure","Confused","Clear","Certain"],
     answer:"Confused"
   },
   {
     q:"What is an antonym for perplexed?",
-    options:["Certain","Confused","Lost","Unsure"],
+    options:["Confused","Lost","Certain","Unsure"],
     answer:"Certain"
   },
   {
     q:"What does precise mean?",
-    options:["Exact and accurate","Messy","Wrong","Slow"],
+    options:["Messy","Wrong","Slow","Exact and accurate"],
     answer:"Exact and accurate"
   },
   {
@@ -204,17 +199,17 @@ const questions = [
   },
   {
     q:"What is an antonym for precise?",
-    options:["Careless","Accurate","Exact","Correct"],
+    options:["Accurate","Careless","Exact","Correct"],
     answer:"Careless"
   },
   {
     q:"What does reconsider mean?",
-    options:["To think about something again","To forget","To hide","To run"],
+    options:["To forget","To hide","To think about something again","To run"],
     answer:"To think about something again"
   },
   {
     q:"What is a synonym for reconsider?",
-    options:["Rethink","Ignore","Forget","Stop"],
+    options:["Ignore","Forget","Stop","Rethink"],
     answer:"Rethink"
   },
   {
@@ -224,17 +219,17 @@ const questions = [
   },
   {
     q:"What does suspicious mean?",
-    options:["Thinking something may be wrong","Very happy","Very loud","Very sleepy"],
+    options:["Very happy","Thinking something may be wrong","Very loud","Very sleepy"],
     answer:"Thinking something may be wrong"
   },
   {
     q:"What is a synonym for suspicious?",
-    options:["Doubtful","Trusting","Relaxed","Certain"],
+    options:["Trusting","Relaxed","Doubtful","Certain"],
     answer:"Doubtful"
   },
   {
     q:"What is an antonym for suspicious?",
-    options:["Trusting","Doubtful","Worried","Unsure"],
+    options:["Doubtful","Worried","Unsure","Trusting"],
     answer:"Trusting"
   },
   {
@@ -244,17 +239,17 @@ const questions = [
   },
   {
     q:"Which student is inquisitive?",
-    options:["A student who asks many questions","A student who sleeps","A student who hides books","A student who never listens"],
+    options:["A student who sleeps","A student who asks many questions","A student who hides books","A student who never listens"],
     answer:"A student who asks many questions"
   },
   {
     q:"If directions are precise, they are...",
-    options:["Exact and clear","Wrong","Messy","Confusing"],
+    options:["Wrong","Messy","Exact and clear","Confusing"],
     answer:"Exact and clear"
   },
   {
     q:"If you reconsider a choice, you...",
-    options:["Think about it again","Hide it","Forget it","Throw it away"],
+    options:["Hide it","Forget it","Throw it away","Think about it again"],
     answer:"Think about it again"
   },
   {
@@ -264,7 +259,7 @@ const questions = [
   },
   {
     q:"If you are perplexed, you are...",
-    options:["Confused","Certain","Excited","Relaxed"],
+    options:["Certain","Confused","Excited","Relaxed"],
     answer:"Confused"
   }
 ];
@@ -317,6 +312,8 @@ function checkAnswer(button, selected){
   const buttons = document.querySelectorAll("#answers button");
 
   buttons.forEach(btn => {
+    btn.disabled = true;
+
     if(btn.textContent === correct){
       btn.classList.add("correct");
     }
@@ -333,12 +330,13 @@ function checkAnswer(button, selected){
 
   setTimeout(() => {
     current++;
+
     if(current < questions.length){
       showQuestion();
     }else{
       endGame();
     }
-  }, 1400);
+  }, 1500);
 }
 
 function endGame(){
