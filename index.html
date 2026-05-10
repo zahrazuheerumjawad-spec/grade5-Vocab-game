@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Grade 5A Vocabulary Revision</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#fff1f7,#e8f4ff,#f4ffe8);
+  text-align:center;
+  color:#222;
+}
+
+.container{
+  max-width:850px;
+  margin:30px auto;
+  padding:25px;
+}
+
+.card{
+  background:white;
+  border-radius:25px;
+  padding:30px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.18);
+  border:4px solid #7c3aed;
+}
+
+h1{
+  color:#7c3aed;
+  font-size:36px;
+}
+
+h2{
+  color:#0f62fe;
+}
+
+input{
+  padding:14px;
+  width:80%;
+  max-width:400px;
+  font-size:18px;
+  border-radius:12px;
+  border:2px solid #7c3aed;
+  margin:15px;
+}
+
+button{
+  display:block;
+  width:90%;
+  max-width:550px;
+  margin:12px auto;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  font-size:18px;
+  cursor:pointer;
+  background:#f3e8ff;
+  color:#2d1457;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#ffd84d;
+}
+
+.start-btn, .next-btn, .restart-btn{
+  background:#7c3aed;
+  color:white;
+}
+
+.correct{
+  background:#22c55e !important;
+  color:white;
+}
+
+.wrong{
+  background:#ef4444 !important;
+  color:white;
+}
+
+#feedback{
+  font-size:22px;
+  font-weight:bold;
+  margin-top:15px;
+  min-height:35px;
+}
+
+#score{
+  font-size:20px;
+  color:#7c3aed;
+  font-weight:bold;
+}
+
+.word{
+  color:#e11d48;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="card" id="game">
+    <h1>Hi Grade 5A! 👋</h1>
+    <h2>Let's revise the Vocabularies 📚✨</h2>
+    <p>Write your name to start the game.</p>
+
+    <input type="text" id="studentName" placeholder="Enter your name">
+
+    <button class="start-btn" onclick="startGame()">Start Game</button>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    q:"What does astonished mean?",
+    options:["Amazed and surprised","Angry","Sleepy","Careless"],
+    answer:"Amazed and surprised"
+  },
+  {
+    q:"What is a synonym for astonished?",
+    options:["Amazed","Bored","Calm","Quiet"],
+    answer:"Amazed"
+  },
+  {
+    q:"What is an antonym for astonished?",
+    options:["Unimpressed","Surprised","Shocked","Amazed"],
+    answer:"Unimpressed"
+  },
+  {
+    q:"What does concealed mean?",
+    options:["Hidden","Opened","Shared","Found"],
+    answer:"Hidden"
+  },
+  {
+    q:"What is a synonym for concealed?",
+    options:["Hidden","Visible","Open","Clear"],
+    answer:"Hidden"
+  },
+  {
+    q:"What is an antonym for concealed?",
+    options:["Visible","Secret","Covered","Hidden"],
+    answer:"Visible"
+  },
+  {
+    q:"What does inquisitive mean?",
+    options:["Curious","Lazy","Angry","Tired"],
+    answer:"Curious"
+  },
+  {
+    q:"What is a synonym for inquisitive?",
+    options:["Curious","Silent","Uninterested","Careless"],
+    answer:"Curious"
+  },
+  {
+    q:"What is an antonym for inquisitive?",
+    options:["Uninterested","Curious","Interested","Questioning"],
+    answer:"Uninterested"
+  },
+  {
+    q:"What does interpret mean?",
+    options:["To explain the meaning","To hide","To forget","To break"],
+    answer:"To explain the meaning"
+  },
+  {
+    q:"What is a synonym for interpret?",
+    options:["Explain","Confuse","Hide","Ignore"],
+    answer:"Explain"
+  },
+  {
+    q:"What is an antonym for interpret?",
+    options:["Confuse","Explain","Clarify","Understand"],
+    answer:"Confuse"
+  },
+  {
+    q:"What does perplexed mean?",
+    options:["Confused","Happy","Certain","Brave"],
+    answer:"Confused"
+  },
+  {
+    q:"What is a synonym for perplexed?",
+    options:["Confused","Sure","Clear","Certain"],
+    answer:"Confused"
+  },
+  {
+    q:"What is an antonym for perplexed?",
+    options:["Certain","Confused","Lost","Unsure"],
+    answer:"Certain"
+  },
+  {
+    q:"What does precise mean?",
+    options:["Exact and accurate","Messy","Wrong","Slow"],
+    answer:"Exact and accurate"
+  },
+  {
+    q:"What is a synonym for precise?",
+    options:["Exact","Careless","Wrong","Messy"],
+    answer:"Exact"
+  },
+  {
+    q:"What is an antonym for precise?",
+    options:["Careless","Accurate","Exact","Correct"],
+    answer:"Careless"
+  },
+  {
+    q:"What does reconsider mean?",
+    options:["To think about something again","To forget","To hide","To run"],
+    answer:"To think about something again"
+  },
+  {
+    q:"What is a synonym for reconsider?",
+    options:["Rethink","Ignore","Forget","Stop"],
+    answer:"Rethink"
+  },
+  {
+    q:"What is an antonym for reconsider?",
+    options:["Ignore","Review","Rethink","Think again"],
+    answer:"Ignore"
+  },
+  {
+    q:"What does suspicious mean?",
+    options:["Thinking something may be wrong","Very happy","Very loud","Very sleepy"],
+    answer:"Thinking something may be wrong"
+  },
+  {
+    q:"What is a synonym for suspicious?",
+    options:["Doubtful","Trusting","Relaxed","Certain"],
+    answer:"Doubtful"
+  },
+  {
+    q:"What is an antonym for suspicious?",
+    options:["Trusting","Doubtful","Worried","Unsure"],
+    answer:"Trusting"
+  },
+  {
+    q:"Which sentence uses concealed correctly?",
+    options:["She concealed the gift under the bed.","He concealed loudly.","The sun concealed brightly.","I ate a concealed sandwich."],
+    answer:"She concealed the gift under the bed."
+  },
+  {
+    q:"Which student is inquisitive?",
+    options:["A student who asks many questions","A student who sleeps","A student who hides books","A student who never listens"],
+    answer:"A student who asks many questions"
+  },
+  {
+    q:"If directions are precise, they are...",
+    options:["Exact and clear","Wrong","Messy","Confusing"],
+    answer:"Exact and clear"
+  },
+  {
+    q:"If you reconsider a choice, you...",
+    options:["Think about it again","Hide it","Forget it","Throw it away"],
+    answer:"Think about it again"
+  },
+  {
+    q:"If someone is suspicious, they may think something is...",
+    options:["Wrong or not trusted","Perfect","Funny","Beautiful"],
+    answer:"Wrong or not trusted"
+  },
+  {
+    q:"If you are perplexed, you are...",
+    options:["Confused","Certain","Excited","Relaxed"],
+    answer:"Confused"
+  }
+];
+
+let current = 0;
+let score = 0;
+let student = "";
+let answered = false;
+
+function startGame(){
+  student = document.getElementById("studentName").value.trim();
+
+  if(student === ""){
+    alert("Please write your name first.");
+    return;
+  }
+
+  current = 0;
+  score = 0;
+  showQuestion();
+}
+
+function showQuestion(){
+  answered = false;
+  const item = questions[current];
+
+  document.getElementById("game").innerHTML = `
+    <h1>Vocabulary Revision 📚</h1>
+    <p id="score">${student} | Question ${current + 1} of ${questions.length} | Score: ${score}</p>
+    <h2>${item.q}</h2>
+    <div id="answers"></div>
+    <div id="feedback"></div>
+  `;
+
+  const answersDiv = document.getElementById("answers");
+
+  item.options.forEach(option => {
+    const btn = document.createElement("button");
+    btn.textContent = option;
+    btn.onclick = () => checkAnswer(btn, option);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(button, selected){
+  if(answered) return;
+  answered = true;
+
+  const correct = questions[current].answer;
+  const buttons = document.querySelectorAll("#answers button");
+
+  buttons.forEach(btn => {
+    if(btn.textContent === correct){
+      btn.classList.add("correct");
+    }
+  });
+
+  if(selected === correct){
+    score++;
+    button.classList.add("correct");
+    document.getElementById("feedback").innerHTML = "✅ Correct!";
+  }else{
+    button.classList.add("wrong");
+    document.getElementById("feedback").innerHTML = "❌ Wrong! Correct answer: " + correct;
+  }
+
+  setTimeout(() => {
+    current++;
+    if(current < questions.length){
+      showQuestion();
+    }else{
+      endGame();
+    }
+  }, 1400);
+}
+
+function endGame(){
+  let message = "";
+
+  if(score >= 27){
+    message = "Excellent work! 🌟";
+  }else if(score >= 22){
+    message = "Great job! 👏";
+  }else if(score >= 15){
+    message = "Good effort! Keep revising 👍";
+  }else{
+    message = "Keep practicing. You can do it! 💪";
+  }
+
+  document.getElementById("game").innerHTML = `
+    <h1>🎉 Well done, ${student}!</h1>
+    <h2>Your Final Score: ${score} / ${questions.length}</h2>
+    <p style="font-size:24px; font-weight:bold;">${message}</p>
+    <button class="restart-btn" onclick="location.reload()">Play Again</button>
+  `;
+}
+</script>
+
+</body>
+</html>
